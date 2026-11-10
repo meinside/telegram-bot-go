@@ -394,6 +394,12 @@ func TestMethods(t *testing.T) {
 			// TODO: EditEphemeralMessageReplyMarkup
 			// TODO: DeleteEphemeralMessage
 
+			// TODO: SendWidget
+			// TODO: SendSharedWidget
+			// TODO: EditMessageWidgetData
+			// TODO: EditSharedWidgetData
+			// TODO: AnswerWidgetQuery
+
 			// TODO: GetUserProfilePhotos
 			// TODO: ApproveChatJoinRequest
 			// TODO: DeclineChatJoinRequest
@@ -480,6 +486,8 @@ func TestMethods(t *testing.T) {
 			// TODO: StopMessageLiveLocation
 			// TODO: EditMessageChecklist
 
+			// TODO: GetChatShareThemeBackdrops
+
 			////////////////////////////////
 			// (business connection)
 			//
@@ -495,11 +503,13 @@ func TestMethods(t *testing.T) {
 			// TODO: GetBusinessAccountStarBalance
 			// TODO: TransferBusinessAccountStars
 			// TODO: GetBusinessAccountGifts
+			// TODO: DeleteBusinessAccountGift
 			// TODO: GetUserGifts
 			// TODO: GetChatGifts
 			// TODO: ConvertGiftToStars
 			// TODO: UpgradeGift
 			// TODO: TransferGift
+			// TODO: GetUniqueGift
 			// TODO: PostStory
 			// TODO: RepostStory
 			// TODO: EditStory

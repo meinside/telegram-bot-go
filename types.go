@@ -91,25 +91,28 @@ type MessageEntityType string
 
 // MessageEntityType strings
 const (
-	MessageEntityTypeMention       MessageEntityType = "mention"
-	MessageEntityTypeHashTag       MessageEntityType = "hashtag"
-	MessageEntityTypeCashTag       MessageEntityType = "cashtag"
-	MessageEntityTypeBotCommand    MessageEntityType = "bot_command"
-	MessageEntityTypeURL           MessageEntityType = "url"
-	MessageEntityTypeEmail         MessageEntityType = "email"
-	MessageEntityTypePhoneNumber   MessageEntityType = "phone_number"
-	MessageEntityTypeBold          MessageEntityType = "bold"
-	MessageEntityTypeItalic        MessageEntityType = "italic"
-	MessageEntityTypeUnderline     MessageEntityType = "underline"
-	MessageEntityTypeStrikethrough MessageEntityType = "strikethrough"
-	MessageEntityTypeSpoiler       MessageEntityType = "spoiler"
-	MessageEntityTypeBlockquote    MessageEntityType = "blockquote"
-	MessageEntityTypeCode          MessageEntityType = "code"
-	MessageEntityTypePre           MessageEntityType = "pre"
-	MessageEntityTypeTextLink      MessageEntityType = "text_link"
-	MessageEntityTypeTextMention   MessageEntityType = "text_mention"
-	MessageEntityTypeCustomEmoji   MessageEntityType = "custom_emoji"
-	MessageEntityTypeDateTime      MessageEntityType = "date_time"
+	MessageEntityTypeMention              MessageEntityType = "mention"
+	MessageEntityTypeHashTag              MessageEntityType = "hashtag"
+	MessageEntityTypeCashTag              MessageEntityType = "cashtag"
+	MessageEntityTypeBotCommand           MessageEntityType = "bot_command"
+	MessageEntityTypeURL                  MessageEntityType = "url"
+	MessageEntityTypeEmail                MessageEntityType = "email"
+	MessageEntityTypePhoneNumber          MessageEntityType = "phone_number"
+	MessageEntityTypeBankCardNumber       MessageEntityType = "bank_card_number"
+	MessageEntityTypeTonAddress           MessageEntityType = "ton_address"
+	MessageEntityTypeBold                 MessageEntityType = "bold"
+	MessageEntityTypeItalic               MessageEntityType = "italic"
+	MessageEntityTypeUnderline            MessageEntityType = "underline"
+	MessageEntityTypeStrikethrough        MessageEntityType = "strikethrough"
+	MessageEntityTypeSpoiler              MessageEntityType = "spoiler"
+	MessageEntityTypeBlockquote           MessageEntityType = "blockquote"
+	MessageEntityTypeExpandableBlockquote MessageEntityType = "expandable_blockquote"
+	MessageEntityTypeCode                 MessageEntityType = "code"
+	MessageEntityTypePre                  MessageEntityType = "pre"
+	MessageEntityTypeTextLink             MessageEntityType = "text_link"
+	MessageEntityTypeTextMention          MessageEntityType = "text_mention"
+	MessageEntityTypeCustomEmoji          MessageEntityType = "custom_emoji"
+	MessageEntityTypeDateTime             MessageEntityType = "date_time"
 )
 
 // ChatMemberStatus is a status of chat member
@@ -263,6 +266,8 @@ type Update struct {
 	InlineQuery              *InlineQuery                 `json:"inline_query,omitempty"`
 	ChosenInlineResult       *ChosenInlineResult          `json:"chosen_inline_result,omitempty"`
 	CallbackQuery            *CallbackQuery               `json:"callback_query,omitempty"`
+	WidgetQuery              *WidgetQuery                 `json:"widget_query,omitempty"`
+	SharedWidgetQuery        *SharedWidgetQuery           `json:"shared_widget_query,omitempty"`
 	ShippingQuery            *ShippingQuery               `json:"shipping_query,omitempty"`
 	PreCheckoutQuery         *PreCheckoutQuery            `json:"pre_checkout_query,omitempty"`
 	PurchasedPaidMedia       *PaidMediaPurchased          `json:"purchased_paid_media,omitempty"`
@@ -285,29 +290,35 @@ type AllowedUpdate string
 //
 // https://core.telegram.org/bots/api#update
 const (
-	AllowMessage                 AllowedUpdate = "message"
-	AllowEditedMessage           AllowedUpdate = "edited_message"
-	AllowChannelPost             AllowedUpdate = "channel_post"
-	AllowEditedChannelPost       AllowedUpdate = "edited_channel_post"
-	AllowBusinessConnection      AllowedUpdate = "business_connection"
-	AllowBusinessMessage         AllowedUpdate = "business_message"
-	AllowEditedBusinessMessage   AllowedUpdate = "edited_business_message"
-	AllowDeletedBusinessMessages AllowedUpdate = "deleted_business_messages"
-	AllowMessageReaction         AllowedUpdate = "message_reaction"       // NOTE: must be an admin, and need to be explicitly specified
-	AllowMessageReactionCount    AllowedUpdate = "message_reaction_count" // NOTE: must be an admin, and need to be explicitly specified
-	AllowInlineQuery             AllowedUpdate = "inline_query"
-	AllowChosenInlineResult      AllowedUpdate = "chosen_inline_result"
-	AllowCallbackQuery           AllowedUpdate = "callback_query"
-	AllowShippingQuery           AllowedUpdate = "shipping_query"
-	AllowPreCheckoutQuery        AllowedUpdate = "pre_checkout_query"
-	AllowPurchasedPaidMedia      AllowedUpdate = "purchased_paid_media"
-	AllowPoll                    AllowedUpdate = "poll"
-	AllowPollAnswer              AllowedUpdate = "poll_answer"
-	AllowMyChatMember            AllowedUpdate = "my_chat_member"
-	AllowChatMember              AllowedUpdate = "chat_member"        // NOTE: must be an admin, and need to be explicitly specified
-	AllowChatJoinRequest         AllowedUpdate = "chat_join_request"  // NOTE: must have `can_invite_users` admin right
-	AllowChatBoost               AllowedUpdate = "chat_boost"         // NOTE: must be an admin
-	AllowRemovedChatBoost        AllowedUpdate = "removed_chat_boost" // NOTE: must be an admin
+	AllowMessage                  AllowedUpdate = "message"
+	AllowEditedMessage            AllowedUpdate = "edited_message"
+	AllowChannelPost              AllowedUpdate = "channel_post"
+	AllowEditedChannelPost        AllowedUpdate = "edited_channel_post"
+	AllowBusinessConnection       AllowedUpdate = "business_connection"
+	AllowBusinessMessage          AllowedUpdate = "business_message"
+	AllowEditedBusinessMessage    AllowedUpdate = "edited_business_message"
+	AllowDeletedBusinessMessages  AllowedUpdate = "deleted_business_messages"
+	AllowGuestMessage             AllowedUpdate = "guest_message"
+	AllowMessageReaction          AllowedUpdate = "message_reaction"       // NOTE: must be an admin, and need to be explicitly specified
+	AllowMessageReactionCount     AllowedUpdate = "message_reaction_count" // NOTE: must be an admin, and need to be explicitly specified
+	AllowInlineQuery              AllowedUpdate = "inline_query"
+	AllowChosenInlineResult       AllowedUpdate = "chosen_inline_result"
+	AllowCallbackQuery            AllowedUpdate = "callback_query"
+	AllowWidgetQuery              AllowedUpdate = "widget_query"
+	AllowSharedWidgetQuery        AllowedUpdate = "shared_widget_query"
+	AllowShippingQuery            AllowedUpdate = "shipping_query"
+	AllowPreCheckoutQuery         AllowedUpdate = "pre_checkout_query"
+	AllowPurchasedPaidMedia       AllowedUpdate = "purchased_paid_media"
+	AllowPoll                     AllowedUpdate = "poll"
+	AllowPollAnswer               AllowedUpdate = "poll_answer"
+	AllowMyChatMember             AllowedUpdate = "my_chat_member"
+	AllowChatMember               AllowedUpdate = "chat_member"        // NOTE: must be an admin, and need to be explicitly specified
+	AllowChatJoinRequest          AllowedUpdate = "chat_join_request"  // NOTE: must have `can_invite_users` admin right
+	AllowChatBoost                AllowedUpdate = "chat_boost"         // NOTE: must be an admin
+	AllowRemovedChatBoost         AllowedUpdate = "removed_chat_boost" // NOTE: must be an admin
+	AllowManagedBot               AllowedUpdate = "managed_bot"
+	AllowSubscription             AllowedUpdate = "subscription"
+	AllowStoppedMessageGeneration AllowedUpdate = "stopped_message_generation"
 )
 
 // User is a struct of a user
@@ -405,6 +416,8 @@ type ChatFullInfo struct {
 	PaidMessageStarCount               *int                  `json:"paid_message_star_count,omitempty"`
 	GuardBot                           *User                 `json:"guard_bot,omitempty"`
 	Community                          *Community            `json:"community,omitempty"`
+	TonWalletCard                      *TonWalletCard        `json:"ton_wallet_card,omitempty"`
+	ShareTheme                         *ChatShareTheme       `json:"share_theme,omitempty"`
 }
 
 // InputMediaType is a type of InputMedia
@@ -704,10 +717,11 @@ type MessageEntity struct {
 //
 // https://core.telegram.org/bots/api#textquote
 type TextQuote struct {
-	Text     string          `json:"text"`
-	Entities []MessageEntity `json:"entities,omitempty"`
-	Position int             `json:"position"`
-	IsManual *bool           `json:"is_manual,omitempty"`
+	Text      string          `json:"text"`
+	Entities  []MessageEntity `json:"entities,omitempty"`
+	RichTexts []RichText      `json:"rich_texts,omitempty"`
+	Position  int             `json:"position"`
+	IsManual  *bool           `json:"is_manual,omitempty"`
 }
 
 // ExternalReplyInfo is a struct of an external reply info of a message
@@ -729,6 +743,7 @@ type ExternalReplyInfo struct {
 	Video              *Video              `json:"video,omitempty"`
 	VideoNote          *VideoNote          `json:"video_note,omitempty"`
 	Voice              *Voice              `json:"voice,omitempty"`
+	Widget             *Widget             `json:"widget,omitempty"`
 	HasMediaSpoiler    bool                `json:"has_media_spoiler,omitempty"`
 	Checklist          *Checklist          `json:"checklist,omitempty"`
 	Contact            *Contact            `json:"contact,omitempty"`
@@ -755,6 +770,7 @@ type ReplyParameters struct {
 	Quote                    *string         `json:"quote,omitempty"`
 	QuoteParseMode           *ParseMode      `json:"quote_parse_mode,omitempty"`
 	QuoteEntities            []MessageEntity `json:"quote_entities,omitempty"`
+	QuoteRichTexts           []RichText      `json:"quote_rich_texts,omitempty"`
 	QuotePosition            *int            `json:"quote_position,omitempty"`
 	ChecklistTaskID          *int64          `json:"checklist_task_id,omitempty"`
 	PollOptionID             *string         `json:"poll_option_id,omitempty"`
@@ -762,9 +778,13 @@ type ReplyParameters struct {
 
 // EphemeralMessageParameters is a struct for parameters for ephemeral messages
 //
+// NOTE: When `CallbackQueryID` is set and `ReceiverUserID` is omitted, the message is sent
+// as an ephemeral reply to the callback query and `chat_id` of the method is ignored,
+// so nil can be passed as `chatID` of the SendXXX() functions.
+//
 // https://core.telegram.org/bots/api#ephemeralmessageparameters
 type EphemeralMessageParameters struct {
-	ReceiverUserID              int64   `json:"receiver_user_id"`
+	ReceiverUserID              *int64  `json:"receiver_user_id,omitempty"`
 	CallbackQueryID             *string `json:"callback_query_id,omitempty"`
 	ReplaceCallbackQueryMessage *bool   `json:"replace_callback_query_message,omitempty"`
 }
@@ -928,6 +948,18 @@ type Video struct {
 	FileSize       *int           `json:"file_size,omitempty"`
 }
 
+// Widget is a struct for an HTML widget
+//
+// https://core.telegram.org/bots/api#widget
+type Widget struct {
+	ID         *string `json:"id,omitempty"`
+	Width      *int    `json:"width,omitempty"`
+	Height     *int    `json:"height,omitempty"`
+	HTML       string  `json:"html"`
+	PublicData *string `json:"public_data,omitempty"`
+	ChatData   *string `json:"chat_data,omitempty"`
+}
+
 // PaidMediaInfo struct
 //
 // https://core.telegram.org/bots/api#paidmediainfo
@@ -936,10 +968,50 @@ type PaidMediaInfo struct {
 	PaidMedia []PaidMedia `json:"paid_media"`
 }
 
-// PaidMedia can be one of `PaidMediaPreview`, `PaidMediaPhoto`, or `PaidMediaVideo`
+// PaidMedia describes paid media.
+//
+// It is a single typed object discriminated by its `type` field.
+// After unmarshalling, the concrete value is held in `Value` and can be
+// type-switched: *PaidMediaPreview, *PaidMediaPhoto, *PaidMediaLivePhoto,
+// *PaidMediaVideo (an unknown `type` falls back to map[string]any).
+//
+// NOTE: Reference this from struct fields directly (PaidMedia / *PaidMedia),
+// never as `any` — wrapping it in `any` bypasses this custom UnmarshalJSON.
 //
 // https://core.telegram.org/bots/api#paidmedia
-type PaidMedia any
+type PaidMedia struct {
+	Value any
+}
+
+// UnmarshalJSON decodes a PaidMedia from its typed-object form.
+func (m *PaidMedia) UnmarshalJSON(data []byte) (err error) {
+	m.Value, err = unmarshalTypedUnion(data, newPaidMediaOfType)
+	return err
+}
+
+// MarshalJSON encodes a PaidMedia as its underlying value.
+func (m PaidMedia) MarshalJSON() ([]byte, error) {
+	return json.Marshal(m.Value)
+}
+
+// newPaidMediaOfType returns a pointer to an empty concrete PaidMedia struct
+// for the given `type`, or nil if the type is unknown.
+//
+// NOTE: Keep this switch in sync with the PaidMediaXXX struct declarations
+// below — every variant's `type` string must have a case here.
+func newPaidMediaOfType(typ string) any {
+	switch typ {
+	case "preview":
+		return &PaidMediaPreview{}
+	case "photo":
+		return &PaidMediaPhoto{}
+	case "live_photo":
+		return &PaidMediaLivePhoto{}
+	case "video":
+		return &PaidMediaVideo{}
+	}
+	return nil
+}
 
 // PaidMediaPreview struct
 //
@@ -1528,6 +1600,23 @@ type SuggestedPostRefunded struct {
 	Reason               string   `json:"reason"`
 }
 
+// PaidMessagesWaived is a struct for a service message about the sender of the message
+// using a link of the other user, which allows sending messages to the user
+// without paying Telegram Stars.
+//
+// https://core.telegram.org/bots/api#paidmessageswaived
+type PaidMessagesWaived struct{}
+
+// TonWalletTransfer is a struct for a service message about a transfer with a TON wallet.
+//
+// https://core.telegram.org/bots/api#tonwallettransfer
+type TonWalletTransfer struct {
+	TransactionID string  `json:"transaction_id"`
+	PeerAddress   string  `json:"peer_address"`
+	Amount        string  `json:"amount"`
+	Comment       *string `json:"comment,omitempty"`
+}
+
 // Giveaway struct for giveaways
 //
 // https://core.telegram.org/bots/api#giveaway
@@ -1842,6 +1931,164 @@ type CallbackQuery struct {
 	ChatInstance    string                    `json:"chat_instance"`
 	Data            *string                   `json:"data,omitempty"`
 	GameShortName   *string                   `json:"game_short_name,omitempty"`
+}
+
+// WidgetChatType is a type of the chat to which an inline message with a widget was sent
+//
+// https://core.telegram.org/bots/api#widgetquery
+type WidgetChatType string
+
+// WidgetChatType strings
+const (
+	WidgetChatTypeSender     WidgetChatType = "sender" // private chat with the inline query sender
+	WidgetChatTypePrivate    WidgetChatType = "private"
+	WidgetChatTypeGroup      WidgetChatType = "group"
+	WidgetChatTypeSupergroup WidgetChatType = "supergroup"
+	WidgetChatTypeChannel    WidgetChatType = "channel"
+)
+
+// unmarshalTypedUnion decodes a JSON object of a union type discriminated by
+// its `type` field into the concrete struct returned by `newOfType`.
+//
+// It returns nil for an empty or `null` input, and falls back to
+// map[string]any when `newOfType` returns nil (unknown/future types).
+func unmarshalTypedUnion(data []byte, newOfType func(typ string) any) (any, error) {
+	trimmed := bytes.TrimSpace(data)
+	if len(trimmed) == 0 || string(trimmed) == "null" {
+		return nil, nil
+	}
+
+	var head struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &head); err != nil {
+		return nil, err
+	}
+
+	v := newOfType(head.Type)
+	if v == nil {
+		// fall back to a generic map for unknown/future types
+		var m map[string]any
+		if err := json.Unmarshal(data, &m); err != nil {
+			return nil, err
+		}
+		return m, nil
+	}
+	if err := json.Unmarshal(data, v); err != nil {
+		return nil, err
+	}
+	return v, nil
+}
+
+// WidgetQueryType describes the type of a query from a widget.
+//
+// It is a single typed object discriminated by its `type` field.
+// After unmarshalling, the concrete value is held in `Value` and can be
+// type-switched: *WidgetQueryTypeData, *WidgetQueryTypeSignData,
+// or *WidgetQueryTypeSentTransaction
+// (an unknown `type` falls back to map[string]any).
+//
+// NOTE: When adding a new WidgetQueryType variant (eg. WidgetQueryTypeXXX),
+// also register its `type` string in newWidgetQueryTypeOfType() below; otherwise
+// it will silently fall back to map[string]any on unmarshal instead of erroring.
+//
+// NOTE: Reference this from struct fields directly (WidgetQueryType / *WidgetQueryType),
+// never as `any` — wrapping it in `any` bypasses this custom UnmarshalJSON.
+//
+// https://core.telegram.org/bots/api#widgetquerytype
+type WidgetQueryType struct {
+	Value any
+}
+
+// UnmarshalJSON decodes a WidgetQueryType from its typed-object form.
+func (t *WidgetQueryType) UnmarshalJSON(data []byte) (err error) {
+	t.Value, err = unmarshalTypedUnion(data, newWidgetQueryTypeOfType)
+	return err
+}
+
+// MarshalJSON encodes a WidgetQueryType as its underlying value.
+func (t WidgetQueryType) MarshalJSON() ([]byte, error) {
+	return json.Marshal(t.Value)
+}
+
+// newWidgetQueryTypeOfType returns a pointer to an empty concrete WidgetQueryType
+// struct for the given `type`, or nil if the type is unknown.
+//
+// NOTE: Keep this switch in sync with the WidgetQueryTypeXXX struct declarations
+// below — every variant's `type` string must have a case here.
+func newWidgetQueryTypeOfType(typ string) any {
+	switch typ {
+	case "data":
+		return &WidgetQueryTypeData{}
+	case "sign_data":
+		return &WidgetQueryTypeSignData{}
+	case "sent_transaction":
+		return &WidgetQueryTypeSentTransaction{}
+	}
+	return nil
+}
+
+// WidgetQueryTypeData struct
+//
+// https://core.telegram.org/bots/api#widgetquerytypedata
+type WidgetQueryTypeData struct {
+	Type       string         `json:"type"` // == "data"
+	WalletCard *TonWalletCard `json:"wallet_card,omitempty"`
+}
+
+// WidgetQueryTypeSignData struct
+//
+// https://core.telegram.org/bots/api#widgetquerytypesigndata
+type WidgetQueryTypeSignData struct {
+	Type     string            `json:"type"` // == "sign_data"
+	Wallet   WidgetQueryWallet `json:"wallet"`
+	SignData string            `json:"sign_data"`
+}
+
+// WidgetQueryTypeSentTransaction struct
+//
+// https://core.telegram.org/bots/api#widgetquerytypesenttransaction
+type WidgetQueryTypeSentTransaction struct {
+	Type        string            `json:"type"` // == "sent_transaction"
+	Wallet      WidgetQueryWallet `json:"wallet"`
+	MessageHash string            `json:"msg_hash"`
+}
+
+// WidgetQueryWallet struct
+//
+// https://core.telegram.org/bots/api#widgetquerywallet
+type WidgetQueryWallet struct {
+	Address   string  `json:"address"`
+	Amount    string  `json:"amount"`
+	PublicKey *string `json:"public_key,omitempty"`
+	StateInit *string `json:"state_init,omitempty"`
+}
+
+// WidgetQuery is a struct for a widget query
+//
+// https://core.telegram.org/bots/api#widgetquery
+type WidgetQuery struct {
+	ID              string          `json:"id"`
+	From            User            `json:"from"`
+	Chat            *Chat           `json:"chat,omitempty"`
+	MessageID       *int64          `json:"message_id,omitempty"`
+	InlineMessageID *string         `json:"inline_message_id,omitempty"`
+	ChatInstance    string          `json:"chat_instance"`
+	ChatType        *WidgetChatType `json:"chat_type,omitempty"`
+	Type            WidgetQueryType `json:"type"`
+	Data            string          `json:"data"`
+	WidgetID        *string         `json:"widget_id,omitempty"`
+}
+
+// SharedWidgetQuery is a struct for a shared widget query
+//
+// https://core.telegram.org/bots/api#sharedwidgetquery
+type SharedWidgetQuery struct {
+	ID       string          `json:"id"`
+	From     User            `json:"from"`
+	Type     WidgetQueryType `json:"type"`
+	Data     string          `json:"data"`
+	WidgetID string          `json:"widget_id"`
 }
 
 // RefundedPayment is a struct for a refunded payment
@@ -2186,16 +2433,196 @@ type UserRating struct {
 	NextLevelRating    *int `json:"next_level_rating,omitempty"`
 }
 
-// StoryAreaPosition describes the position of a clickable area within a story.
+// AreaPosition describes the position of a rectangle area on a story media or a TON wallet card.
 //
-// https://core.telegram.org/bots/api#storyareaposition
-type StoryAreaPosition struct {
+// https://core.telegram.org/bots/api#areaposition
+type AreaPosition struct {
 	XPercentage            float32 `json:"x_percentage"`
 	YPercentage            float32 `json:"y_percentage"`
 	WidthPercentage        float32 `json:"width_percentage"`
 	HeightPercentage       float32 `json:"height_percentage"`
 	RotationAngle          float32 `json:"rotation_angle"`
 	CornerRadiusPercentage float32 `json:"corner_radius_percentage"`
+}
+
+// TonNFT represents an NFT in the TON blockchain.
+//
+// https://core.telegram.org/bots/api#tonnft
+type TonNFT struct {
+	Address           string            `json:"address"`
+	CollectionAddress *string           `json:"collection_address,omitempty"`
+	Index             string            `json:"index"`
+	Name              string            `json:"name"`
+	Description       string            `json:"description"`
+	Attributes        []TonNFTAttribute `json:"attributes,omitempty"`
+	Gift              *UniqueGift       `json:"gift,omitempty"`
+}
+
+// TonNFTAttribute represents an attribute of an NFT in the TON blockchain.
+//
+// https://core.telegram.org/bots/api#tonnftattribute
+type TonNFTAttribute struct {
+	TraitType string `json:"trait_type"`
+	Value     string `json:"value"`
+}
+
+// TonWalletCardSticker describes a sticker on a TON wallet card.
+//
+// https://core.telegram.org/bots/api#tonwalletcardsticker
+type TonWalletCardSticker struct {
+	Position AreaPosition `json:"position"`
+	NFT      TonNFT       `json:"nft"`
+}
+
+// TonWalletCard describes a TON wallet card.
+//
+// https://core.telegram.org/bots/api#tonwalletcard
+type TonWalletCard struct {
+	Address              string                 `json:"address"`
+	Amount               string                 `json:"amount"`
+	Stickers             []TonWalletCardSticker `json:"stickers"`
+	BackgroundNFTAddress *string                `json:"background_nft_address,omitempty"`
+}
+
+// EmojiType describes an emoji.
+//
+// It is a single typed object discriminated by its `type` field.
+// After unmarshalling, the concrete value is held in `Value` and can be
+// type-switched: *EmojiTypeEmoji, or *EmojiTypeCustomEmoji
+// (an unknown `type` falls back to map[string]any).
+//
+// NOTE: When adding a new EmojiType variant (eg. EmojiTypeXXX), also register
+// its `type` string in newEmojiTypeOfType() below; otherwise it will silently
+// fall back to map[string]any on unmarshal instead of erroring.
+//
+// NOTE: Reference this from struct fields directly (EmojiType / *EmojiType), never
+// as `any` — wrapping it in `any` bypasses this custom UnmarshalJSON.
+//
+// https://core.telegram.org/bots/api#emojitype
+type EmojiType struct {
+	Value any
+}
+
+// UnmarshalJSON decodes an EmojiType from its typed-object form.
+func (t *EmojiType) UnmarshalJSON(data []byte) (err error) {
+	t.Value, err = unmarshalTypedUnion(data, newEmojiTypeOfType)
+	return err
+}
+
+// MarshalJSON encodes an EmojiType as its underlying value.
+func (t EmojiType) MarshalJSON() ([]byte, error) {
+	return json.Marshal(t.Value)
+}
+
+// newEmojiTypeOfType returns a pointer to an empty concrete EmojiType struct
+// for the given `type`, or nil if the type is unknown.
+//
+// NOTE: Keep this switch in sync with the EmojiTypeXXX struct declarations
+// below — every variant's `type` string must have a case here.
+func newEmojiTypeOfType(typ string) any {
+	switch typ {
+	case "emoji":
+		return &EmojiTypeEmoji{}
+	case "custom_emoji":
+		return &EmojiTypeCustomEmoji{}
+	}
+	return nil
+}
+
+// EmojiTypeEmoji represents a regular emoji.
+//
+// https://core.telegram.org/bots/api#emojitypeemoji
+type EmojiTypeEmoji struct {
+	Type  string `json:"type"` // == "emoji"
+	Emoji string `json:"emoji"`
+}
+
+// EmojiTypeCustomEmoji represents a custom emoji.
+//
+// https://core.telegram.org/bots/api#emojitypecustomemoji
+type EmojiTypeCustomEmoji struct {
+	Type          string `json:"type"` // == "custom_emoji"
+	CustomEmojiID string `json:"custom_emoji_id"`
+}
+
+// ChatShareTheme describes the theme of the screen for sharing a link to a user or a chat.
+//
+// It is a single typed object discriminated by its `type` field.
+// After unmarshalling, the concrete value is held in `Value` and can be
+// type-switched: *ChatShareThemeEmoji, or *ChatShareThemeUniqueGift
+// (an unknown `type` falls back to map[string]any).
+//
+// NOTE: When adding a new ChatShareTheme variant (eg. ChatShareThemeXXX), also
+// register its `type` string in newChatShareThemeOfType() below; otherwise it will
+// silently fall back to map[string]any on unmarshal instead of erroring.
+//
+// NOTE: Reference this from struct fields directly (ChatShareTheme / *ChatShareTheme),
+// never as `any` — wrapping it in `any` bypasses this custom UnmarshalJSON.
+//
+// https://core.telegram.org/bots/api#chatsharetheme
+type ChatShareTheme struct {
+	Value any
+}
+
+// UnmarshalJSON decodes a ChatShareTheme from its typed-object form.
+func (t *ChatShareTheme) UnmarshalJSON(data []byte) (err error) {
+	t.Value, err = unmarshalTypedUnion(data, newChatShareThemeOfType)
+	return err
+}
+
+// MarshalJSON encodes a ChatShareTheme as its underlying value.
+func (t ChatShareTheme) MarshalJSON() ([]byte, error) {
+	return json.Marshal(t.Value)
+}
+
+// newChatShareThemeOfType returns a pointer to an empty concrete ChatShareTheme
+// struct for the given `type`, or nil if the type is unknown.
+//
+// NOTE: Keep this switch in sync with the ChatShareThemeXXX struct declarations
+// below — every variant's `type` string must have a case here.
+func newChatShareThemeOfType(typ string) any {
+	switch typ {
+	case "emoji":
+		return &ChatShareThemeEmoji{}
+	case "unique_gift":
+		return &ChatShareThemeUniqueGift{}
+	}
+	return nil
+}
+
+// ChatShareThemeEmoji is a theme with emoji placed on a background.
+//
+// https://core.telegram.org/bots/api#chatsharethemeemoji
+type ChatShareThemeEmoji struct {
+	Type                 string      `json:"type"` // == "emoji"
+	Emojis               []EmojiType `json:"emojis"`
+	BackgroundBackdropID *int        `json:"background_backdrop_id,omitempty"`
+}
+
+// ChatShareThemeUniqueGift is a theme based on a unique gift owned by the user or the chat.
+//
+// https://core.telegram.org/bots/api#chatsharethemeuniquegift
+type ChatShareThemeUniqueGift struct {
+	Type string     `json:"type"` // == "unique_gift"
+	Gift UniqueGift `json:"gift"`
+}
+
+// ChatShareThemeBackdrops contains a list of backdrops, which can be used
+// as the background of a theme of the screen for sharing a link to a user or a chat.
+//
+// https://core.telegram.org/bots/api#chatsharethemebackdrops
+type ChatShareThemeBackdrops struct {
+	Backdrops []ChatShareThemeBackdrop `json:"backdrops"`
+}
+
+// ChatShareThemeBackdrop describes a backdrop, which can be used as the background
+// of a theme of the screen for sharing a link to a user or a chat.
+//
+// https://core.telegram.org/bots/api#chatsharethemebackdrop
+type ChatShareThemeBackdrop struct {
+	ID     int                      `json:"id"`
+	Name   string                   `json:"name"`
+	Colors UniqueGiftBackdropColors `json:"colors"`
 }
 
 // LocationAddress describes the physical address of a location.
@@ -2274,8 +2701,8 @@ type InputStoryContent struct {
 //
 // https://core.telegram.org/bots/api#storyarea
 type StoryArea struct {
-	Position StoryAreaPosition `json:"position"`
-	Type     StoryAreaType     `json:"type"`
+	Position AreaPosition  `json:"position"`
+	Type     StoryAreaType `json:"type"`
 }
 
 // ChatMemberOwner is a struct of a chat member who is an owner.
@@ -2538,6 +2965,7 @@ type Message struct {
 	Video                         *Video                         `json:"video,omitempty"`
 	VideoNote                     *VideoNote                     `json:"video_note,omitempty"`
 	Voice                         *Voice                         `json:"voice,omitempty"`
+	Widget                        *Widget                        `json:"widget,omitempty"`
 	Caption                       *string                        `json:"caption,omitempty"`
 	CaptionEntities               []MessageEntity                `json:"caption_entities,omitempty"`
 	ShowCaptionAboveMedia         *bool                          `json:"show_caption_above_media,omitempty"`
@@ -2595,6 +3023,7 @@ type Message struct {
 	GiveawayCompleted            *GiveawayCompleted            `json:"giveaway_completed,omitempty"`
 	ManagedBotCreated            *ManagedBotCreated            `json:"managed_bot_created,omitempty"`
 	PaidMessagePriceChanged      *PaidMessagePriceChanged      `json:"paid_message_price_changed,omitempty"`
+	PaidMessagesWaived           *PaidMessagesWaived           `json:"paid_messages_waived,omitempty"`
 	PollOptionAdded              *PollOptionAdded              `json:"poll_option_added,omitempty"`
 	PollOptionDeleted            *PollOptionDeleted            `json:"poll_option_deleted,omitempty"`
 	SuggestedPostApproved        *SuggestedPostApproved        `json:"suggested_post_approved,omitempty"`
@@ -2602,6 +3031,7 @@ type Message struct {
 	SuggestedPostDeclined        *SuggestedPostDeclined        `json:"suggested_post_declined,omitempty"`
 	SuggestedPostPaid            *SuggestedPostPaid            `json:"suggested_post_paid,omitempty"`
 	SuggestedPostRefunded        *SuggestedPostRefunded        `json:"suggested_post_refunded,omitempty"`
+	TonWalletTransfer            *TonWalletTransfer            `json:"ton_wallet_transfer,omitempty"`
 	VideoChatScheduled           *VideoChatScheduled           `json:"video_chat_scheduled,omitempty"`
 	VideoChatStarted             *VideoChatStarted             `json:"video_chat_started,omitempty"`
 	VideoChatEnded               *VideoChatEnded               `json:"video_chat_ended,omitempty"`
@@ -2978,16 +3408,20 @@ type InlineQueryResultCachedAudio struct { // https://core.telegram.org/bots/api
 //
 // (can be one of `InputTextMessageContent`, `InputRichMessageContent`,
 // `InputLocationMessageContent`, `InputVenueMessageContent`,
-// `InputContactMessageContent`, or `InputInvoiceMessageContent`)
+// `InputContactMessageContent`, `InputInvoiceMessageContent`,
+// `InputWidgetMessageContent`, or `InputSharedWidgetMessageContent`)
 //
 // NOTE: Can be generated with NewInput*MessageContent() function in types_helper.go
+//
+// NOTE: Structs which embed this must tag it with `json:"-"`; otherwise
+// it is sent as a redundant `"InputMessageContent":null` field.
 //
 // https://core.telegram.org/bots/api#inputmessagecontent
 type InputMessageContent any
 
 // InputTextMessageContent is a struct of InputTextMessageContent
 type InputTextMessageContent struct { // https://core.telegram.org/bots/api#inputtextmessagecontent
-	InputMessageContent
+	InputMessageContent `json:"-"`
 
 	MessageText        string              `json:"message_text"`
 	ParseMode          *ParseMode          `json:"parse_mode,omitempty"`
@@ -2999,14 +3433,14 @@ type InputTextMessageContent struct { // https://core.telegram.org/bots/api#inpu
 //
 // https://core.telegram.org/bots/api#inputrichmessagecontent
 type InputRichMessageContent struct {
-	InputMessageContent
+	InputMessageContent `json:"-"`
 
 	RichMessage InputRichMessage `json:"rich_message"`
 }
 
 // InputLocationMessageContent is a struct of InputLocationMessageContent
 type InputLocationMessageContent struct { // https://core.telegram.org/bots/api#inputlocationmessagecontent
-	InputMessageContent
+	InputMessageContent `json:"-"`
 
 	Latitude             float32  `json:"latitude"`
 	Longitude            float32  `json:"longitude"`
@@ -3018,7 +3452,7 @@ type InputLocationMessageContent struct { // https://core.telegram.org/bots/api#
 
 // InputVenueMessageContent is a struct of InputVenueMessageContent
 type InputVenueMessageContent struct { // https://core.telegram.org/bots/api#inputvenuemessagecontent
-	InputMessageContent
+	InputMessageContent `json:"-"`
 
 	Latitude        float32 `json:"latitude"`
 	Longitude       float32 `json:"longitude"`
@@ -3032,7 +3466,7 @@ type InputVenueMessageContent struct { // https://core.telegram.org/bots/api#inp
 
 // InputContactMessageContent is a struct of InputContactMessageContent
 type InputContactMessageContent struct { // https://core.telegram.org/bots/api#inputcontactmessagecontent
-	InputMessageContent
+	InputMessageContent `json:"-"`
 
 	PhoneNumber string  `json:"phone_number"`
 	FirstName   string  `json:"first_name"`
@@ -3046,7 +3480,7 @@ type InputContactMessageContent struct { // https://core.telegram.org/bots/api#i
 // - `ProviderToken`: Set "" for payments in Telegram Stars.
 // - `Currency`: Set "XTR" for payments in Telegram Stars.
 type InputInvoiceMessageContent struct { // https://core.telegram.org/bots/api#inputinvoicemessagecontent
-	InputMessageContent
+	InputMessageContent `json:"-"`
 
 	Title                     string         `json:"title"`
 	Description               string         `json:"description"`
@@ -3068,6 +3502,35 @@ type InputInvoiceMessageContent struct { // https://core.telegram.org/bots/api#i
 	SendPhoneNumberToProvider *bool          `json:"send_phone_number_to_provider,omitempty"`
 	SendEmailToProvider       *bool          `json:"send_email_to_provider,omitempty"`
 	IsFlexible                *bool          `json:"is_flexible,omitempty"`
+}
+
+// InputWidgetMessageContent is a struct of InputWidgetMessageContent
+type InputWidgetMessageContent struct { // https://core.telegram.org/bots/api#inputwidgetmessagecontent
+	InputMessageContent `json:"-"`
+
+	HTML                  string          `json:"html"`
+	Width                 *int            `json:"width,omitempty"`
+	Height                *int            `json:"height,omitempty"`
+	PublicData            *string         `json:"public_data,omitempty"`
+	ChatData              *string         `json:"chat_data,omitempty"`
+	Caption               *string         `json:"caption,omitempty"`
+	ParseMode             *ParseMode      `json:"parse_mode,omitempty"`
+	CaptionEntities       []MessageEntity `json:"caption_entities,omitempty"`
+	ShowCaptionAboveMedia *bool           `json:"show_caption_above_media,omitempty"`
+	AllowQueries          *bool           `json:"allow_queries,omitempty"`
+	IsShared              *bool           `json:"is_shared,omitempty"`
+}
+
+// InputSharedWidgetMessageContent is a struct of InputSharedWidgetMessageContent
+type InputSharedWidgetMessageContent struct { // https://core.telegram.org/bots/api#inputsharedwidgetmessagecontent
+	InputMessageContent `json:"-"`
+
+	WidgetID              string          `json:"widget_id"`
+	ChatData              *string         `json:"chat_data,omitempty"`
+	Caption               *string         `json:"caption,omitempty"`
+	ParseMode             *ParseMode      `json:"parse_mode,omitempty"`
+	CaptionEntities       []MessageEntity `json:"caption_entities,omitempty"`
+	ShowCaptionAboveMedia *bool           `json:"show_caption_above_media,omitempty"`
 }
 
 // CallbackGame is for callback of games
@@ -3208,10 +3671,50 @@ type PreparedInlineMessage struct {
 	ExpirationDate int    `json:"expiration_date"`
 }
 
-// MenuButton is a generic type of the bot's menu buttons
+// MenuButton describes the bot's menu button in a private chat.
+//
+// It is a single typed object discriminated by its `type` field.
+// After unmarshalling, the concrete value is held in `Value` and can be
+// type-switched: *MenuButtonCommands, *MenuButtonWebApp, *MenuButtonDefault
+// (an unknown `type` falls back to map[string]any).
+//
+// NOTE: Can be generated with NewMenuButtonXXX() in types_helper.go
+//
+// NOTE: Reference this from struct fields directly (MenuButton / *MenuButton),
+// never as `any` — wrapping it in `any` bypasses this custom UnmarshalJSON.
 //
 // https://core.telegram.org/bots/api#menubutton
-type MenuButton any
+type MenuButton struct {
+	Value any
+}
+
+// UnmarshalJSON decodes a MenuButton from its typed-object form.
+func (m *MenuButton) UnmarshalJSON(data []byte) (err error) {
+	m.Value, err = unmarshalTypedUnion(data, newMenuButtonOfType)
+	return err
+}
+
+// MarshalJSON encodes a MenuButton as its underlying value.
+func (m MenuButton) MarshalJSON() ([]byte, error) {
+	return json.Marshal(m.Value)
+}
+
+// newMenuButtonOfType returns a pointer to an empty concrete MenuButton struct
+// for the given `type`, or nil if the type is unknown.
+//
+// NOTE: Keep this switch in sync with the MenuButtonXXX struct declarations
+// below — every variant's `type` string must have a case here.
+func newMenuButtonOfType(typ string) any {
+	switch typ {
+	case "commands":
+		return &MenuButtonCommands{}
+	case "web_app":
+		return &MenuButtonWebApp{}
+	case "default":
+		return &MenuButtonDefault{}
+	}
+	return nil
+}
 
 // MenuButtonCommands is a struct for a menu button which opens the bot's commands list
 //
@@ -3828,6 +4331,8 @@ func newRichTextOfType(typ string) any {
 		return &RichTextPhoneNumber{}
 	case "bank_card_number":
 		return &RichTextBankCardNumber{}
+	case "ton_address":
+		return &RichTextTonAddress{}
 	case "mention":
 		return &RichTextMention{}
 	case "hashtag":
@@ -3992,6 +4497,15 @@ type RichTextBankCardNumber struct {
 	Type           string   `json:"type"` // type == "bank_card_number"
 	Text           RichText `json:"text"`
 	BankCardNumber string   `json:"bank_card_number"`
+}
+
+// RichTextTonAddress is a struct for an address in the TON blockchain.
+//
+// https://core.telegram.org/bots/api#richtexttonaddress
+type RichTextTonAddress struct {
+	Type    string   `json:"type"` // type == "ton_address"
+	Text    RichText `json:"text"`
+	Address string   `json:"address"`
 }
 
 // RichTextMention is a struct for a mention by a username.

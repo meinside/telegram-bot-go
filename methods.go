@@ -152,6 +152,8 @@ func (b *Bot) Close(
 
 // SendMessage sends a message to the bot.
 //
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
+//
 // https://core.telegram.org/bots/api#sendmessage
 func (b *Bot) SendMessage(
 	ctx context.Context,
@@ -164,7 +166,9 @@ func (b *Bot) SendMessage(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["text"] = text
 
 	return requestGeneric[Message](ctx, b, "sendMessage", options)
@@ -256,6 +260,8 @@ func (b *Bot) CopyMessages(
 
 // SendPhoto sends a photo.
 //
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
+//
 // https://core.telegram.org/bots/api#sendphoto
 func (b *Bot) SendPhoto(
 	ctx context.Context,
@@ -268,13 +274,17 @@ func (b *Bot) SendPhoto(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["photo"] = photo
 
 	return requestGeneric[Message](ctx, b, "sendPhoto", options)
 }
 
 // SendLivePhoto sends a live photo.
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendlivephoto
 func (b *Bot) SendLivePhoto(
@@ -289,7 +299,9 @@ func (b *Bot) SendLivePhoto(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["live_photo"] = livePhoto
 	options["photo"] = photo
 
@@ -297,6 +309,8 @@ func (b *Bot) SendLivePhoto(
 }
 
 // SendAudio sends an audio file. (.mp3 or .m4a format, will be played with external players)
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendaudio
 func (b *Bot) SendAudio(
@@ -310,13 +324,17 @@ func (b *Bot) SendAudio(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["audio"] = audio
 
 	return requestGeneric[Message](ctx, b, "sendAudio", options)
 }
 
 // SendDocument sends a general file.
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#senddocument
 func (b *Bot) SendDocument(
@@ -330,13 +348,17 @@ func (b *Bot) SendDocument(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["document"] = document
 
 	return requestGeneric[Message](ctx, b, "sendDocument", options)
 }
 
 // SendSticker sends a sticker.
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendsticker
 func (b *Bot) SendSticker(
@@ -350,13 +372,17 @@ func (b *Bot) SendSticker(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["sticker"] = sticker
 
 	return requestGeneric[Message](ctx, b, "sendSticker", options)
 }
 
 // SendRichMessage sends a rich message.
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendrichmessage
 func (b *Bot) SendRichMessage(
@@ -370,7 +396,9 @@ func (b *Bot) SendRichMessage(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["rich_message"] = richMessage
 
 	return requestGeneric[Message](ctx, b, "sendRichMessage", options)
@@ -979,6 +1007,18 @@ func (b *Bot) GetChatGifts(
 	return requestGeneric[OwnedGifts](ctx, b, "getChatGifts", options)
 }
 
+// GetUniqueGift returns information about a unique gift by its name.
+//
+// https://core.telegram.org/bots/api#getuniquegift
+func (b *Bot) GetUniqueGift(
+	ctx context.Context,
+	name string,
+) (result APIResponse[UniqueGift], err error) {
+	return requestGeneric[UniqueGift](ctx, b, "getUniqueGift", map[string]any{
+		"name": name,
+	})
+}
+
 // ConvertGiftToStars converts a given regular gift to Telegram Stars.
 //
 // https://core.telegram.org/bots/api#convertgifttostars
@@ -1030,6 +1070,21 @@ func (b *Bot) TransferGift(
 	options["new_owner_chat_id"] = newOwnerChatID
 
 	return requestGeneric[bool](ctx, b, "transferGift", options)
+}
+
+// DeleteBusinessAccountGift deletes a regular gift owned by a managed business account
+// without receiving Telegram Stars for it.
+//
+// https://core.telegram.org/bots/api#deletebusinessaccountgift
+func (b *Bot) DeleteBusinessAccountGift(
+	ctx context.Context,
+	businessConnectionID string,
+	ownedGiftID string,
+) (result APIResponse[bool], err error) {
+	return requestGeneric[bool](ctx, b, "deleteBusinessAccountGift", map[string]any{
+		"business_connection_id": businessConnectionID,
+		"owned_gift_id":          ownedGiftID,
+	})
 }
 
 // PostStory posts a story on behalf of a managed business account.
@@ -1116,6 +1171,8 @@ func (b *Bot) DeleteStory(
 
 // SendVideo sends a video file.
 //
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
+//
 // https://core.telegram.org/bots/api#sendvideo
 func (b *Bot) SendVideo(
 	ctx context.Context,
@@ -1128,13 +1185,17 @@ func (b *Bot) SendVideo(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["video"] = video
 
 	return requestGeneric[Message](ctx, b, "sendVideo", options)
 }
 
 // SendAnimation sends an animation.
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendanimation
 func (b *Bot) SendAnimation(
@@ -1148,13 +1209,17 @@ func (b *Bot) SendAnimation(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["animation"] = animation
 
 	return requestGeneric[Message](ctx, b, "sendAnimation", options)
 }
 
 // SendVoice sends a voice file. (.ogg format only, will be played with Telegram itself))
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendvoice
 func (b *Bot) SendVoice(
@@ -1168,15 +1233,59 @@ func (b *Bot) SendVoice(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["voice"] = voice
 
 	return requestGeneric[Message](ctx, b, "sendVoice", options)
 }
 
+// SendWidget sends an HTML widget.
+//
+// https://core.telegram.org/bots/api#sendwidget
+func (b *Bot) SendWidget(
+	ctx context.Context,
+	chatID ChatID,
+	html string,
+	options OptionsSendWidget,
+) (result APIResponse[Message], err error) {
+	if options == nil {
+		options = map[string]any{}
+	}
+
+	// essential params
+	options["chat_id"] = chatID
+	options["html"] = html
+
+	return requestGeneric[Message](ctx, b, "sendWidget", options)
+}
+
+// SendSharedWidget sends a shared widget.
+//
+// https://core.telegram.org/bots/api#sendsharedwidget
+func (b *Bot) SendSharedWidget(
+	ctx context.Context,
+	chatID ChatID,
+	widgetID string,
+	options OptionsSendSharedWidget,
+) (result APIResponse[Message], err error) {
+	if options == nil {
+		options = map[string]any{}
+	}
+
+	// essential params
+	options["chat_id"] = chatID
+	options["widget_id"] = widgetID
+
+	return requestGeneric[Message](ctx, b, "sendSharedWidget", options)
+}
+
 // SendVideoNote sends a video note.
 //
 // videoNote cannot be a remote http url (not supported yet)
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendvideonote
 func (b *Bot) SendVideoNote(
@@ -1190,7 +1299,9 @@ func (b *Bot) SendVideoNote(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["video_note"] = videoNote
 
 	return requestGeneric[Message](ctx, b, "sendVideoNote", options)
@@ -1240,6 +1351,8 @@ func (b *Bot) SendMediaGroup(
 
 // SendLocation sends locations.
 //
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
+//
 // https://core.telegram.org/bots/api#sendlocation
 func (b *Bot) SendLocation(
 	ctx context.Context,
@@ -1252,7 +1365,9 @@ func (b *Bot) SendLocation(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["latitude"] = latitude
 	options["longitude"] = longitude
 
@@ -1260,6 +1375,8 @@ func (b *Bot) SendLocation(
 }
 
 // SendVenue sends venues.
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendvenue
 func (b *Bot) SendVenue(
@@ -1274,7 +1391,9 @@ func (b *Bot) SendVenue(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["latitude"] = latitude
 	options["longitude"] = longitude
 	options["title"] = title
@@ -1284,6 +1403,8 @@ func (b *Bot) SendVenue(
 }
 
 // SendContact sends contacts.
+//
+// `chatID` can be nil only for an ephemeral reply to a callback query. (see EphemeralMessageParameters)
 //
 // https://core.telegram.org/bots/api#sendcontact
 func (b *Bot) SendContact(
@@ -1297,7 +1418,9 @@ func (b *Bot) SendContact(
 	}
 
 	// essential params
-	options["chat_id"] = chatID
+	if chatID != nil {
+		options["chat_id"] = chatID
+	}
 	options["phone_number"] = phoneNumber
 	options["first_name"] = firstName
 
@@ -2101,10 +2224,24 @@ func (b *Bot) GetChatMember(
 	return requestGeneric[ChatMember](ctx, b, "getChatMember", options)
 }
 
+// GetChatShareThemeBackdrops returns the list of backdrops, which can be used
+// as the background of a theme of the screen for sharing a link to a user or a chat.
+//
+// https://core.telegram.org/bots/api#getchatsharethemebackdrops
+func (b *Bot) GetChatShareThemeBackdrops(
+	ctx context.Context,
+) (result APIResponse[ChatShareThemeBackdrops], err error) {
+	return requestGeneric[ChatShareThemeBackdrops](ctx, b, "getChatShareThemeBackdrops", nil)
+}
+
 // GetUserPersonalChatMessages gets the last messages from the personal chat of a given user.
 //
 // https://core.telegram.org/bots/api#getuserpersonalchatmessages
-func (b *Bot) GetUserPersonalChatMessages(ctx context.Context, userID int64, limit int) (result APIResponse[[]Message], err error) {
+func (b *Bot) GetUserPersonalChatMessages(
+	ctx context.Context,
+	userID int64,
+	limit int,
+) (result APIResponse[[]Message], err error) {
 	return requestGeneric[[]Message](ctx, b, "getUserPersonalChatMessages", map[string]any{
 		"user_id": userID,
 		"limit":   limit,
@@ -2159,6 +2296,24 @@ func (b *Bot) AnswerCallbackQuery(
 	options["callback_query_id"] = callbackQueryID
 
 	return requestGeneric[bool](ctx, b, "answerCallbackQuery", options)
+}
+
+// AnswerWidgetQuery answers a query from a widget.
+//
+// https://core.telegram.org/bots/api#answerwidgetquery
+func (b *Bot) AnswerWidgetQuery(
+	ctx context.Context,
+	widgetQueryID string,
+	options OptionsAnswerWidgetQuery,
+) (result APIResponse[bool], err error) {
+	if options == nil {
+		options = map[string]any{}
+	}
+
+	// essential params
+	options["widget_query_id"] = widgetQueryID
+
+	return requestGeneric[bool](ctx, b, "answerWidgetQuery", options)
 }
 
 // GetMyCommands fetches commands of this bot.
@@ -2540,6 +2695,36 @@ func (b *Bot) EditMessageChecklist(
 	options["checklist"] = checklist
 
 	return requestGeneric[Message](ctx, b, "editMessageChecklist", options)
+}
+
+// EditMessageWidgetData edits data of a widget in a message.
+//
+// https://core.telegram.org/bots/api#editmessagewidgetdata
+func (b *Bot) EditMessageWidgetData(
+	ctx context.Context,
+	options OptionsEditMessageWidgetData,
+) (result APIResponse[bool], err error) {
+	return requestGeneric[bool](ctx, b, "editMessageWidgetData", options)
+}
+
+// EditSharedWidgetData edits public data of a shared widget.
+//
+// https://core.telegram.org/bots/api#editsharedwidgetdata
+func (b *Bot) EditSharedWidgetData(
+	ctx context.Context,
+	widgetID string,
+	publicData string,
+	options OptionsEditSharedWidgetData,
+) (result APIResponse[bool], err error) {
+	if options == nil {
+		options = map[string]any{}
+	}
+
+	// essential params
+	options["widget_id"] = widgetID
+	options["public_data"] = publicData
+
+	return requestGeneric[bool](ctx, b, "editSharedWidgetData", options)
 }
 
 // EditMessageReplyMarkup edits reply markup of a message.

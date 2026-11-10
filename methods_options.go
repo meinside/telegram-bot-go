@@ -110,7 +110,7 @@ func (o OptionsSendMessage) SetDirectMessagesTopicID(directMessagesTopicID int64
 }
 
 // SetEphemeralMessageParameters sets the `ephemeral_message_parameters` value of OptionsSendMessage.
-func (o OptionsSendMessage) SetEphemeralMesssageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendMessage {
+func (o OptionsSendMessage) SetEphemeralMessageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendMessage {
 	o["ephemeral_message_parameters"] = ephemeralMessageParameters
 	return o
 }
@@ -633,7 +633,7 @@ func (o OptionsSendAudio) SetDirectMessagesTopicID(directMessagesTopicID int64) 
 }
 
 // SetEphemeralMessageParameters sets the `ephemeral_message_parameters` value of OptionsSendAudio.
-func (o OptionsSendAudio) SetEphemeralMesssageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendAudio {
+func (o OptionsSendAudio) SetEphemeralMessageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendAudio {
 	o["ephemeral_message_parameters"] = ephemeralMessageParameters
 	return o
 }
@@ -755,8 +755,8 @@ func (o OptionsSendDocument) SetDirectMessagesTopicID(directMessagesTopicID int6
 	return o
 }
 
-// SetEphemeralMesssageParameters sets the `ephemeral_message_parameters` value of OptionsSendDocument.
-func (o OptionsSendDocument) SetEphemeralMesssageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendDocument {
+// SetEphemeralMessageParameters sets the `ephemeral_message_parameters` value of OptionsSendDocument.
+func (o OptionsSendDocument) SetEphemeralMessageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendDocument {
 	o["ephemeral_message_parameters"] = ephemeralMessageParameters
 	return o
 }
@@ -1128,7 +1128,7 @@ func (o OptionsSendGift) SetText(text string) OptionsSendGift {
 }
 
 // SetTextParseMode sets the `text_parse_mode` value of OptionsSendGift.
-func (o OptionsSendGift) SetTextParseMode(textParseMode string) OptionsSendGift {
+func (o OptionsSendGift) SetTextParseMode(textParseMode ParseMode) OptionsSendGift {
 	o["text_parse_mode"] = textParseMode
 	return o
 }
@@ -1141,7 +1141,8 @@ func (o OptionsSendGift) SetTextEntities(textEntities []MessageEntity) OptionsSe
 
 // OptionsVerifyUser struct for VerifyUser().
 //
-// options include: `custom_description`.
+// options include: `custom_description`, `custom_description_parse_mode`,
+// and `custom_description_entities`.
 //
 // https://core.telegram.org/bots/api#verifyuser
 type OptionsVerifyUser MethodOptions
@@ -1152,9 +1153,26 @@ func (o OptionsVerifyUser) SetCustomDescription(customDescription string) Option
 	return o
 }
 
+// SetCustomDescriptionParseMode sets the `custom_description_parse_mode` value of OptionsVerifyUser.
+//
+// NOTE: only "text_link" entities are supported.
+func (o OptionsVerifyUser) SetCustomDescriptionParseMode(parseMode ParseMode) OptionsVerifyUser {
+	o["custom_description_parse_mode"] = parseMode
+	return o
+}
+
+// SetCustomDescriptionEntities sets the `custom_description_entities` value of OptionsVerifyUser.
+//
+// NOTE: only "text_link" entities are supported.
+func (o OptionsVerifyUser) SetCustomDescriptionEntities(entities []MessageEntity) OptionsVerifyUser {
+	o["custom_description_entities"] = entities
+	return o
+}
+
 // OptionsVerifyChat struct for VerifyChat().
 //
-// options include: `custom_description`.
+// options include: `custom_description`, `custom_description_parse_mode`,
+// and `custom_description_entities`.
 //
 // https://core.telegram.org/bots/api#verifychat
 type OptionsVerifyChat MethodOptions
@@ -1162,6 +1180,22 @@ type OptionsVerifyChat MethodOptions
 // SetCustomDescription sets the `custom_description` value of OptionsVerifyChat.
 func (o OptionsVerifyChat) SetCustomDescription(customDescription string) OptionsVerifyChat {
 	o["custom_description"] = customDescription
+	return o
+}
+
+// SetCustomDescriptionParseMode sets the `custom_description_parse_mode` value of OptionsVerifyChat.
+//
+// NOTE: only "text_link" entities are supported.
+func (o OptionsVerifyChat) SetCustomDescriptionParseMode(parseMode ParseMode) OptionsVerifyChat {
+	o["custom_description_parse_mode"] = parseMode
+	return o
+}
+
+// SetCustomDescriptionEntities sets the `custom_description_entities` value of OptionsVerifyChat.
+//
+// NOTE: only "text_link" entities are supported.
+func (o OptionsVerifyChat) SetCustomDescriptionEntities(entities []MessageEntity) OptionsVerifyChat {
+	o["custom_description_entities"] = entities
 	return o
 }
 
@@ -1350,8 +1384,8 @@ func (o OptionsSendAnimation) SetDirectMessagesTopicID(directMessagesTopicID int
 	return o
 }
 
-// SetEphemeralMesssageParameters sets the `ephemeral_message_parameters` value of OptionsSendAnimation.
-func (o OptionsSendAnimation) SetEphemeralMesssageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendAnimation {
+// SetEphemeralMessageParameters sets the `ephemeral_message_parameters` value of OptionsSendAnimation.
+func (o OptionsSendAnimation) SetEphemeralMessageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendAnimation {
 	o["ephemeral_message_parameters"] = ephemeralMessageParameters
 	return o
 }
@@ -1554,6 +1588,204 @@ func (o OptionsSendVoice) SetReplyParameters(replyParameters ReplyParameters) Op
 //
 // `replyMarkup` can be one of InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, or ForceReply.
 func (o OptionsSendVoice) SetReplyMarkup(replyMarkup any) OptionsSendVoice {
+	o["reply_markup"] = replyMarkup
+	return o
+}
+
+// OptionsSendWidget struct for SendWidget().
+//
+// options include: `message_thread_id`, `width`, `height`, `public_data`, `chat_data`,
+// `caption`, `parse_mode`, `caption_entities`, `show_caption_above_media`,
+// `allow_queries`, `is_shared`, `disable_notification`, `protect_content`,
+// `allow_paid_broadcast`, `message_effect_id`, `reply_parameters`, and `reply_markup`.
+//
+// https://core.telegram.org/bots/api#sendwidget
+type OptionsSendWidget MethodOptions
+
+// SetMessageThreadID sets the `message_thread_id` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetMessageThreadID(messageThreadID int64) OptionsSendWidget {
+	o["message_thread_id"] = messageThreadID
+	return o
+}
+
+// SetWidth sets the `width` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetWidth(width int) OptionsSendWidget {
+	o["width"] = width
+	return o
+}
+
+// SetHeight sets the `height` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetHeight(height int) OptionsSendWidget {
+	o["height"] = height
+	return o
+}
+
+// SetPublicData sets the `public_data` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetPublicData(publicData string) OptionsSendWidget {
+	o["public_data"] = publicData
+	return o
+}
+
+// SetChatData sets the `chat_data` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetChatData(chatData string) OptionsSendWidget {
+	o["chat_data"] = chatData
+	return o
+}
+
+// SetCaption sets the `caption` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetCaption(caption string) OptionsSendWidget {
+	o["caption"] = caption
+	return o
+}
+
+// SetParseMode sets the `parse_mode` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetParseMode(parseMode ParseMode) OptionsSendWidget {
+	o["parse_mode"] = parseMode
+	return o
+}
+
+// SetCaptionEntities sets the `caption_entities` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetCaptionEntities(captionEntities []MessageEntity) OptionsSendWidget {
+	o["caption_entities"] = captionEntities
+	return o
+}
+
+// SetShowCaptionAboveMedia sets the `show_caption_above_media` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetShowCaptionAboveMedia(showCaptionAboveMedia bool) OptionsSendWidget {
+	o["show_caption_above_media"] = showCaptionAboveMedia
+	return o
+}
+
+// SetAllowQueries sets the `allow_queries` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetAllowQueries(allowQueries bool) OptionsSendWidget {
+	o["allow_queries"] = allowQueries
+	return o
+}
+
+// SetIsShared sets the `is_shared` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetIsShared(isShared bool) OptionsSendWidget {
+	o["is_shared"] = isShared
+	return o
+}
+
+// SetDisableNotification sets the `disable_notification` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetDisableNotification(disableNotification bool) OptionsSendWidget {
+	o["disable_notification"] = disableNotification
+	return o
+}
+
+// SetProtectContent sets the `protect_content` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetProtectContent(protectContent bool) OptionsSendWidget {
+	o["protect_content"] = protectContent
+	return o
+}
+
+// SetAllowPaidBroadcast sets the `allow_paid_broadcast` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetAllowPaidBroadcast(allowPaidBroadcast bool) OptionsSendWidget {
+	o["allow_paid_broadcast"] = allowPaidBroadcast
+	return o
+}
+
+// SetMessageEffectID sets the `message_effect_id` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetMessageEffectID(messageEffectID string) OptionsSendWidget {
+	o["message_effect_id"] = messageEffectID
+	return o
+}
+
+// SetReplyParameters sets the `reply_parameters` value of OptionsSendWidget.
+func (o OptionsSendWidget) SetReplyParameters(replyParameters ReplyParameters) OptionsSendWidget {
+	o["reply_parameters"] = replyParameters
+	return o
+}
+
+// SetReplyMarkup sets the `reply_markup` value of OptionsSendWidget.
+//
+// `replyMarkup` can be one of InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, or ForceReply.
+func (o OptionsSendWidget) SetReplyMarkup(replyMarkup any) OptionsSendWidget {
+	o["reply_markup"] = replyMarkup
+	return o
+}
+
+// OptionsSendSharedWidget struct for SendSharedWidget().
+//
+// options include: `message_thread_id`, `chat_data`, `caption`, `parse_mode`,
+// `caption_entities`, `show_caption_above_media`, `disable_notification`,
+// `protect_content`, `allow_paid_broadcast`, `message_effect_id`,
+// `reply_parameters`, and `reply_markup`.
+//
+// https://core.telegram.org/bots/api#sendsharedwidget
+type OptionsSendSharedWidget MethodOptions
+
+// SetMessageThreadID sets the `message_thread_id` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetMessageThreadID(messageThreadID int64) OptionsSendSharedWidget {
+	o["message_thread_id"] = messageThreadID
+	return o
+}
+
+// SetChatData sets the `chat_data` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetChatData(chatData string) OptionsSendSharedWidget {
+	o["chat_data"] = chatData
+	return o
+}
+
+// SetCaption sets the `caption` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetCaption(caption string) OptionsSendSharedWidget {
+	o["caption"] = caption
+	return o
+}
+
+// SetParseMode sets the `parse_mode` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetParseMode(parseMode ParseMode) OptionsSendSharedWidget {
+	o["parse_mode"] = parseMode
+	return o
+}
+
+// SetCaptionEntities sets the `caption_entities` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetCaptionEntities(captionEntities []MessageEntity) OptionsSendSharedWidget {
+	o["caption_entities"] = captionEntities
+	return o
+}
+
+// SetShowCaptionAboveMedia sets the `show_caption_above_media` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetShowCaptionAboveMedia(showCaptionAboveMedia bool) OptionsSendSharedWidget {
+	o["show_caption_above_media"] = showCaptionAboveMedia
+	return o
+}
+
+// SetDisableNotification sets the `disable_notification` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetDisableNotification(disableNotification bool) OptionsSendSharedWidget {
+	o["disable_notification"] = disableNotification
+	return o
+}
+
+// SetProtectContent sets the `protect_content` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetProtectContent(protectContent bool) OptionsSendSharedWidget {
+	o["protect_content"] = protectContent
+	return o
+}
+
+// SetAllowPaidBroadcast sets the `allow_paid_broadcast` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetAllowPaidBroadcast(allowPaidBroadcast bool) OptionsSendSharedWidget {
+	o["allow_paid_broadcast"] = allowPaidBroadcast
+	return o
+}
+
+// SetMessageEffectID sets the `message_effect_id` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetMessageEffectID(messageEffectID string) OptionsSendSharedWidget {
+	o["message_effect_id"] = messageEffectID
+	return o
+}
+
+// SetReplyParameters sets the `reply_parameters` value of OptionsSendSharedWidget.
+func (o OptionsSendSharedWidget) SetReplyParameters(replyParameters ReplyParameters) OptionsSendSharedWidget {
+	o["reply_parameters"] = replyParameters
+	return o
+}
+
+// SetReplyMarkup sets the `reply_markup` value of OptionsSendSharedWidget.
+//
+// `replyMarkup` can be one of InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, or ForceReply.
+func (o OptionsSendSharedWidget) SetReplyMarkup(replyMarkup any) OptionsSendSharedWidget {
 	o["reply_markup"] = replyMarkup
 	return o
 }
@@ -2920,6 +3152,19 @@ func (o OptionsAnswerCallbackQuery) SetCacheTime(cacheTime int) OptionsAnswerCal
 	return o
 }
 
+// OptionsAnswerWidgetQuery struct for AnswerWidgetQuery().
+//
+// options include: `data`.
+//
+// https://core.telegram.org/bots/api#answerwidgetquery
+type OptionsAnswerWidgetQuery MethodOptions
+
+// SetData sets the `data` value of OptionsAnswerWidgetQuery.
+func (o OptionsAnswerWidgetQuery) SetData(data string) OptionsAnswerWidgetQuery {
+	o["data"] = data
+	return o
+}
+
 // OptionsGetMyCommands struct for GetMyCommands().
 //
 // options include: `scope`, and `language_code`.
@@ -3505,6 +3750,57 @@ type OptionsEditMessageChecklist MethodOptions
 // SetReplyMarkup sets the `reply_markup` value of OptionsEditMessageChecklist.
 func (o OptionsEditMessageChecklist) SetReplyMarkup(replyMarkup InlineKeyboardMarkup) OptionsEditMessageChecklist {
 	o["reply_markup"] = replyMarkup
+	return o
+}
+
+// OptionsEditMessageWidgetData struct for EditMessageWidgetData()
+//
+// options include: `chat_id`, `message_id`, `inline_message_id`, `public_data`,
+// and `chat_data`.
+//
+// https://core.telegram.org/bots/api#editmessagewidgetdata
+type OptionsEditMessageWidgetData MethodOptions
+
+// SetChatID sets the `chat_id` value of OptionsEditMessageWidgetData.
+func (o OptionsEditMessageWidgetData) SetChatID(chatID ChatID) OptionsEditMessageWidgetData {
+	o["chat_id"] = chatID
+	return o
+}
+
+// SetMessageID sets the `message_id` value of OptionsEditMessageWidgetData.
+func (o OptionsEditMessageWidgetData) SetMessageID(messageID int64) OptionsEditMessageWidgetData {
+	o["message_id"] = messageID
+	return o
+}
+
+// SetInlineMessageID sets the `inline_message_id` value of OptionsEditMessageWidgetData.
+func (o OptionsEditMessageWidgetData) SetInlineMessageID(inlineMessageID string) OptionsEditMessageWidgetData {
+	o["inline_message_id"] = inlineMessageID
+	return o
+}
+
+// SetPublicData sets the `public_data` value of OptionsEditMessageWidgetData.
+func (o OptionsEditMessageWidgetData) SetPublicData(publicData string) OptionsEditMessageWidgetData {
+	o["public_data"] = publicData
+	return o
+}
+
+// SetChatData sets the `chat_data` value of OptionsEditMessageWidgetData.
+func (o OptionsEditMessageWidgetData) SetChatData(chatData string) OptionsEditMessageWidgetData {
+	o["chat_data"] = chatData
+	return o
+}
+
+// OptionsEditSharedWidgetData struct for EditSharedWidgetData()
+//
+// options include: `cache_time`.
+//
+// https://core.telegram.org/bots/api#editsharedwidgetdata
+type OptionsEditSharedWidgetData MethodOptions
+
+// SetCacheTime sets the `cache_time` value of OptionsEditSharedWidgetData.
+func (o OptionsEditSharedWidgetData) SetCacheTime(cacheTime int) OptionsEditSharedWidgetData {
+	o["cache_time"] = cacheTime
 	return o
 }
 
