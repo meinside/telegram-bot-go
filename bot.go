@@ -65,6 +65,8 @@ type Bot struct {
 	inlineQueryHandler        func(b *Bot, update Update, inlineQuery InlineQuery)
 	chosenInlineResultHandler func(b *Bot, update Update, chosenInlineResult ChosenInlineResult)
 	callbackQueryHandler      func(b *Bot, update Update, callbackQuery CallbackQuery)
+	widgetQueryHandler        func(b *Bot, update Update, widgetQuery WidgetQuery)
+	sharedWidgetQueryHandler  func(b *Bot, update Update, sharedWidgetQuery SharedWidgetQuery)
 	shippingQueryHandler      func(b *Bot, update Update, shippingQuery ShippingQuery)
 	preCheckoutQueryHandler   func(b *Bot, update Update, preCheckoutQuery PreCheckoutQuery)
 	pollHandler               func(b *Bot, update Update, poll Poll)
@@ -218,6 +220,20 @@ func (b *Bot) SetCallbackQueryHandler(
 	handler func(b *Bot, update Update, callbackQuery CallbackQuery),
 ) {
 	b.callbackQueryHandler = handler
+}
+
+// SetWidgetQueryHandler sets a function for handling widget queries.
+func (b *Bot) SetWidgetQueryHandler(
+	handler func(b *Bot, update Update, widgetQuery WidgetQuery),
+) {
+	b.widgetQueryHandler = handler
+}
+
+// SetSharedWidgetQueryHandler sets a function for handling shared widget queries.
+func (b *Bot) SetSharedWidgetQueryHandler(
+	handler func(b *Bot, update Update, sharedWidgetQuery SharedWidgetQuery),
+) {
+	b.sharedWidgetQueryHandler = handler
 }
 
 // SetShippingQueryHandler sets a function for handling shipping queries.
@@ -506,6 +522,14 @@ func handleUpdateByType(b *Bot, update Update) bool {
 		return true
 	} else if b.callbackQueryHandler != nil && update.HasCallbackQuery() {
 		b.runHandler(func() { b.callbackQueryHandler(b, update, *update.CallbackQuery) })
+
+		return true
+	} else if b.widgetQueryHandler != nil && update.HasWidgetQuery() {
+		b.runHandler(func() { b.widgetQueryHandler(b, update, *update.WidgetQuery) })
+
+		return true
+	} else if b.sharedWidgetQueryHandler != nil && update.HasSharedWidgetQuery() {
+		b.runHandler(func() { b.sharedWidgetQueryHandler(b, update, *update.SharedWidgetQuery) })
 
 		return true
 	} else if b.shippingQueryHandler != nil && update.HasShippingQuery() {

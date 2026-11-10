@@ -207,6 +207,16 @@ func (u *Update) HasCallbackQuery() bool {
 	return u.CallbackQuery != nil
 }
 
+// HasWidgetQuery checks if Update has WidgetQuery
+func (u *Update) HasWidgetQuery() bool {
+	return u.WidgetQuery != nil
+}
+
+// HasSharedWidgetQuery checks if Update has SharedWidgetQuery
+func (u *Update) HasSharedWidgetQuery() bool {
+	return u.SharedWidgetQuery != nil
+}
+
 // HasShippingQuery checks if Update has ShippingQuery
 func (u *Update) HasShippingQuery() bool {
 	return u.ShippingQuery != nil
@@ -260,6 +270,10 @@ func (u *Update) GetFrom() *User {
 		return &u.ChosenInlineResult.From
 	} else if u.HasCallbackQuery() {
 		return &u.CallbackQuery.From
+	} else if u.HasWidgetQuery() {
+		return &u.WidgetQuery.From
+	} else if u.HasSharedWidgetQuery() {
+		return &u.SharedWidgetQuery.From
 	} else if u.HasShippingQuery() {
 		return &u.ShippingQuery.From
 	} else if u.HasPreCheckoutQuery() {
@@ -3075,6 +3089,128 @@ func (c InputInvoiceMessageContent) SetSendEmailToProvider(sendEmailToProvider b
 func (c InputInvoiceMessageContent) SetIsFlexible(isFlexible bool) InputInvoiceMessageContent {
 	c.IsFlexible = &isFlexible
 	return c
+}
+
+// NewInputWidgetMessageContent returns a new InputWidgetMessageContent with given HTML.
+func NewInputWidgetMessageContent(html string) InputWidgetMessageContent {
+	return InputWidgetMessageContent{
+		HTML: html,
+	}
+}
+
+// SetWidth sets the `width` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetWidth(width int) InputWidgetMessageContent {
+	c.Width = &width
+	return c
+}
+
+// SetHeight sets the `height` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetHeight(height int) InputWidgetMessageContent {
+	c.Height = &height
+	return c
+}
+
+// SetPublicData sets the `public_data` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetPublicData(publicData string) InputWidgetMessageContent {
+	c.PublicData = &publicData
+	return c
+}
+
+// SetChatData sets the `chat_data` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetChatData(chatData string) InputWidgetMessageContent {
+	c.ChatData = &chatData
+	return c
+}
+
+// SetCaption sets the `caption` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetCaption(caption string) InputWidgetMessageContent {
+	c.Caption = &caption
+	return c
+}
+
+// SetParseMode sets the `parse_mode` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetParseMode(parseMode ParseMode) InputWidgetMessageContent {
+	c.ParseMode = &parseMode
+	return c
+}
+
+// SetCaptionEntities sets the `caption_entities` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetCaptionEntities(entities []MessageEntity) InputWidgetMessageContent {
+	c.CaptionEntities = entities
+	return c
+}
+
+// SetShowCaptionAboveMedia sets the `show_caption_above_media` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetShowCaptionAboveMedia(showCaptionAboveMedia bool) InputWidgetMessageContent {
+	c.ShowCaptionAboveMedia = &showCaptionAboveMedia
+	return c
+}
+
+// SetAllowQueries sets the `allow_queries` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetAllowQueries(allowQueries bool) InputWidgetMessageContent {
+	c.AllowQueries = &allowQueries
+	return c
+}
+
+// SetIsShared sets the `is_shared` value of InputWidgetMessageContent.
+func (c InputWidgetMessageContent) SetIsShared(isShared bool) InputWidgetMessageContent {
+	c.IsShared = &isShared
+	return c
+}
+
+// NewInputSharedWidgetMessageContent returns a new InputSharedWidgetMessageContent with given widget id.
+func NewInputSharedWidgetMessageContent(widgetID string) InputSharedWidgetMessageContent {
+	return InputSharedWidgetMessageContent{
+		WidgetID: widgetID,
+	}
+}
+
+// SetChatData sets the `chat_data` value of InputSharedWidgetMessageContent.
+func (c InputSharedWidgetMessageContent) SetChatData(chatData string) InputSharedWidgetMessageContent {
+	c.ChatData = &chatData
+	return c
+}
+
+// SetCaption sets the `caption` value of InputSharedWidgetMessageContent.
+func (c InputSharedWidgetMessageContent) SetCaption(caption string) InputSharedWidgetMessageContent {
+	c.Caption = &caption
+	return c
+}
+
+// SetParseMode sets the `parse_mode` value of InputSharedWidgetMessageContent.
+func (c InputSharedWidgetMessageContent) SetParseMode(parseMode ParseMode) InputSharedWidgetMessageContent {
+	c.ParseMode = &parseMode
+	return c
+}
+
+// SetCaptionEntities sets the `caption_entities` value of InputSharedWidgetMessageContent.
+func (c InputSharedWidgetMessageContent) SetCaptionEntities(entities []MessageEntity) InputSharedWidgetMessageContent {
+	c.CaptionEntities = entities
+	return c
+}
+
+// SetShowCaptionAboveMedia sets the `show_caption_above_media` value of InputSharedWidgetMessageContent.
+func (c InputSharedWidgetMessageContent) SetShowCaptionAboveMedia(showCaptionAboveMedia bool) InputSharedWidgetMessageContent {
+	c.ShowCaptionAboveMedia = &showCaptionAboveMedia
+	return c
+}
+
+////////////////////////////////
+// Helper functions for MenuButton
+
+// NewMenuButtonCommands returns a new MenuButton which opens the bot's list of commands.
+func NewMenuButtonCommands() MenuButton {
+	return MenuButton{Value: &MenuButtonCommands{Type: "commands"}}
+}
+
+// NewMenuButtonWebApp returns a new MenuButton which launches a web app.
+func NewMenuButtonWebApp(text string, webApp WebAppInfo) MenuButton {
+	return MenuButton{Value: &MenuButtonWebApp{Type: "web_app", Text: text, WebApp: webApp}}
+}
+
+// NewMenuButtonDefault returns a new MenuButton with no specific value.
+func NewMenuButtonDefault() MenuButton {
+	return MenuButton{Value: &MenuButtonDefault{Type: "default"}}
 }
 
 ////////////////////////////////
