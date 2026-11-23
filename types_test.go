@@ -619,3 +619,50 @@ func TestInputMessageContentMarshal(t *testing.T) {
 		}
 	}
 }
+
+// An expandable block quotation contains arbitrary blocks, not a text.
+func TestExpandableBlockQuotation(t *testing.T) {
+	slog.Info("testing un/marshalling of expandable block quotations...")
+
+	// marshal
+	credit := NewRichTextWithText("me")
+	block := NewInputRichBlockExpandableBlockQuotation([]InputRichBlock{
+		NewInputRichBlockParagraph(NewRichTextWithText("hi")),
+	}, &credit)
+	if b, err := json.Marshal(block); err != nil {
+		t.Fatalf("failed to marshal expandable block quotation: %s", err)
+	} else if expected := `{"type":"expandable_blockquote","blocks":[{"type":"paragraph","text":"hi"}],"credit":"me"}`; string(b) != expected {
+		t.Errorf("expected %s, got %s", expected, string(b))
+	}
+
+	// unmarshal
+	var rb RichBlock
+	if err := json.Unmarshal([]byte(`{"type":"expandable_blockquote","blocks":[{"type":"paragraph","text":"hi"}],"credit":"me"}`), &rb); err != nil {
+		t.Fatalf("failed to unmarshal expandable block quotation: %s", err)
+	}
+	if len(rb.Blocks) != 1 || rb.Blocks[0].Type != "paragraph" {
+		t.Fatalf("expected one paragraph block, got %+v", rb.Blocks)
+	}
+	if s, ok := rb.Blocks[0].Text.Value.(string); !ok || s != "hi" {
+		t.Errorf("expected nested text %q, got %v", "hi", rb.Blocks[0].Text.Value)
+	}
+	if s, ok := rb.Credit.Value.(string); !ok || s != "me" {
+		t.Errorf("expected credit %q, got %v", "me", rb.Credit.Value)
+	}
+}
+
+// WriteAccessAllowed has the inviter when the bot owner invited the user.
+func TestWriteAccessAllowedInviter(t *testing.T) {
+	slog.Info("testing unmarshalling of WriteAccessAllowed with an inviter...")
+
+	var msg Message
+	if err := json.Unmarshal([]byte(`{"message_id":1,"date":0,"chat":{"id":1,"type":"private"},"write_access_allowed":{"inviter":{"id":2,"is_bot":false,"first_name":"owner"}}}`), &msg); err != nil {
+		t.Fatalf("failed to unmarshal message: %s", err)
+	}
+	if msg.WriteAccessAllowed == nil || msg.WriteAccessAllowed.Inviter == nil {
+		t.Fatalf("expected an inviter, got %+v", msg.WriteAccessAllowed)
+	}
+	if inviter := msg.WriteAccessAllowed.Inviter; inviter.ID != 2 || inviter.FirstName != "owner" {
+		t.Errorf("unexpected inviter: %+v", inviter)
+	}
+}

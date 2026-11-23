@@ -2715,7 +2715,7 @@ func (o OptionsSendContact) SetDirectMessagesTopicID(directMessagesTopicID int64
 }
 
 // SetEphemeralMessageParameters sets the `ephemeral_message_parameters` value of OptionsSendContact.
-func (o OptionsSendContact) SetEphemeralMessageParameters(ephemeralMessageParameters any) OptionsSendContact {
+func (o OptionsSendContact) SetEphemeralMessageParameters(ephemeralMessageParameters EphemeralMessageParameters) OptionsSendContact {
 	o["ephemeral_message_parameters"] = ephemeralMessageParameters
 	return o
 }
@@ -3198,6 +3198,114 @@ type OptionsSetManagedBotAccessSettings MethodOptions
 // SetAddedUserIDs sets the `added_user_ids` value of OptionsSetManagedBotAccessSettings.
 func (o OptionsSetManagedBotAccessSettings) SetAddedUserIDs(addedUserIDs []int64) OptionsSetManagedBotAccessSettings {
 	o["added_user_ids"] = addedUserIDs
+	return o
+}
+
+// OptionsSetMySettings struct for SetMySettings().
+//
+// options include: `supports_inline_queries`, `inline_query_placeholder`,
+// `needs_inline_query_location`, `inline_feedback_share_denominator`,
+// `can_join_groups`, `can_read_all_group_messages`, `can_connect_to_business`,
+// `can_manage_bots`, `supports_guest_queries`, `supports_join_request_queries`,
+// `has_topics_enabled`, `allows_users_to_create_topics`, `has_topic_sidebar`,
+// `can_communicate_with_bots`, and `callback_query_mode`.
+//
+// https://core.telegram.org/bots/api#setmysettings
+type OptionsSetMySettings MethodOptions
+
+// SetSupportsInlineQueries sets the `supports_inline_queries` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetSupportsInlineQueries(supportsInlineQueries bool) OptionsSetMySettings {
+	o["supports_inline_queries"] = supportsInlineQueries
+	return o
+}
+
+// SetInlineQueryPlaceholder sets the `inline_query_placeholder` value of OptionsSetMySettings.
+//
+// Pass an empty string to use the default placeholder.
+func (o OptionsSetMySettings) SetInlineQueryPlaceholder(inlineQueryPlaceholder string) OptionsSetMySettings {
+	o["inline_query_placeholder"] = inlineQueryPlaceholder
+	return o
+}
+
+// SetNeedsInlineQueryLocation sets the `needs_inline_query_location` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetNeedsInlineQueryLocation(needsInlineQueryLocation bool) OptionsSetMySettings {
+	o["needs_inline_query_location"] = needsInlineQueryLocation
+	return o
+}
+
+// SetInlineFeedbackShareDenominator sets the `inline_feedback_share_denominator` value of OptionsSetMySettings.
+//
+// Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.
+func (o OptionsSetMySettings) SetInlineFeedbackShareDenominator(inlineFeedbackShareDenominator int) OptionsSetMySettings {
+	o["inline_feedback_share_denominator"] = inlineFeedbackShareDenominator
+	return o
+}
+
+// SetCanJoinGroups sets the `can_join_groups` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetCanJoinGroups(canJoinGroups bool) OptionsSetMySettings {
+	o["can_join_groups"] = canJoinGroups
+	return o
+}
+
+// SetCanReadAllGroupMessages sets the `can_read_all_group_messages` value of OptionsSetMySettings.
+//
+// Pass true to disable privacy mode, or false to enable it.
+func (o OptionsSetMySettings) SetCanReadAllGroupMessages(canReadAllGroupMessages bool) OptionsSetMySettings {
+	o["can_read_all_group_messages"] = canReadAllGroupMessages
+	return o
+}
+
+// SetCanConnectToBusiness sets the `can_connect_to_business` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetCanConnectToBusiness(canConnectToBusiness bool) OptionsSetMySettings {
+	o["can_connect_to_business"] = canConnectToBusiness
+	return o
+}
+
+// SetCanManageBots sets the `can_manage_bots` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetCanManageBots(canManageBots bool) OptionsSetMySettings {
+	o["can_manage_bots"] = canManageBots
+	return o
+}
+
+// SetSupportsGuestQueries sets the `supports_guest_queries` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetSupportsGuestQueries(supportsGuestQueries bool) OptionsSetMySettings {
+	o["supports_guest_queries"] = supportsGuestQueries
+	return o
+}
+
+// SetSupportsJoinRequestQueries sets the `supports_join_request_queries` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetSupportsJoinRequestQueries(supportsJoinRequestQueries bool) OptionsSetMySettings {
+	o["supports_join_request_queries"] = supportsJoinRequestQueries
+	return o
+}
+
+// SetHasTopicsEnabled sets the `has_topics_enabled` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetHasTopicsEnabled(hasTopicsEnabled bool) OptionsSetMySettings {
+	o["has_topics_enabled"] = hasTopicsEnabled
+	return o
+}
+
+// SetAllowsUsersToCreateTopics sets the `allows_users_to_create_topics` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetAllowsUsersToCreateTopics(allowsUsersToCreateTopics bool) OptionsSetMySettings {
+	o["allows_users_to_create_topics"] = allowsUsersToCreateTopics
+	return o
+}
+
+// SetHasTopicSidebar sets the `has_topic_sidebar` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetHasTopicSidebar(hasTopicSidebar bool) OptionsSetMySettings {
+	o["has_topic_sidebar"] = hasTopicSidebar
+	return o
+}
+
+// SetCanCommunicateWithBots sets the `can_communicate_with_bots` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetCanCommunicateWithBots(canCommunicateWithBots bool) OptionsSetMySettings {
+	o["can_communicate_with_bots"] = canCommunicateWithBots
+	return o
+}
+
+// SetCallbackQueryMode sets the `callback_query_mode` value of OptionsSetMySettings.
+func (o OptionsSetMySettings) SetCallbackQueryMode(callbackQueryMode CallbackQueryMode) OptionsSetMySettings {
+	o["callback_query_mode"] = callbackQueryMode
 	return o
 }
 

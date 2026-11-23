@@ -128,8 +128,8 @@ func (b *Bot) GetWebhookInfo(
 // https://core.telegram.org/bots/api#getme
 func (b *Bot) GetMe(
 	ctx context.Context,
-) (result APIResponse[User], err error) {
-	return requestGeneric[User](ctx, b, "getMe", map[string]any{}) // no params
+) (result APIResponse[BotFullInfo], err error) {
+	return requestGeneric[BotFullInfo](ctx, b, "getMe", map[string]any{}) // no params
 }
 
 // LogOut logs this bot from cloud Bot API server.
@@ -2499,6 +2499,18 @@ func (b *Bot) SetManagedBotAccessSettings(
 	return requestGeneric[bool](ctx, b, "setManagedBotAccessSettings", options)
 }
 
+// SetMySettings changes settings of the bot.
+//
+// Settings that aren't specified remain unchanged.
+//
+// https://core.telegram.org/bots/api#setmysettings
+func (b *Bot) SetMySettings(
+	ctx context.Context,
+	options OptionsSetMySettings,
+) (result APIResponse[bool], err error) {
+	return requestGeneric[bool](ctx, b, "setMySettings", options)
+}
+
 // SetMyCommands sets commands of this bot.
 //
 // https://core.telegram.org/bots/api#setmycommands
@@ -2586,8 +2598,8 @@ func (b *Bot) SetMyDefaultAdministratorRights(
 func (b *Bot) GetMyDefaultAdministratorRights(
 	ctx context.Context,
 	options OptionsGetMyDefaultAdministratorRights,
-) (result APIResponse[bool], err error) {
-	return requestGeneric[bool](ctx, b, "getMyDefaultAdministratorRights", options)
+) (result APIResponse[ChatAdministratorRights], err error) {
+	return requestGeneric[ChatAdministratorRights](ctx, b, "getMyDefaultAdministratorRights", options)
 }
 
 // Updating messages
@@ -3447,6 +3459,10 @@ func (b *Bot) paramToString(param any) (result string, success bool) {
 	case ChatAction:
 		return string(val), true
 	case ParseMode:
+		return string(val), true
+	case StickerType:
+		return string(val), true
+	case CallbackQueryMode:
 		return string(val), true
 	case InputFile:
 		if val.URL != nil {

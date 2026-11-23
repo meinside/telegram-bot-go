@@ -14,110 +14,117 @@ import (
 
 // converts given errStr to custom error
 func strToErr(errStr string) error {
+	// NOTE: compare case-insensitively, as the API changes the case of error descriptions
+	// (eg. "Too Many Requests" vs. "Too many requests", "Bad Request" vs. "Bad request")
+	lowered := strings.ToLower(errStr)
+	contains := func(substr string) bool {
+		return strings.Contains(lowered, strings.ToLower(substr))
+	}
+
 	switch {
-	case strings.Contains(errStr, "Unauthorized"):
+	case contains("Unauthorized"):
 		return ErrUnauthorized{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad Request: chat not found"):
+	case contains("Bad Request: chat not found"):
 		return ErrChatNotFound{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad Request: user not found"):
+	case contains("Bad Request: user not found"):
 		return ErrUserNotFound{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Forbidden: user is deactivated"):
+	case contains("Forbidden: user is deactivated"):
 		return ErrUserDeactivated{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Forbidden: bot was kicked"):
+	case contains("Forbidden: bot was kicked"):
 		return ErrBotKicked{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Forbidden: bot blocked by user"):
+	case contains("Forbidden: bot blocked by user"):
 		return ErrBotBlockedByUser{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Forbidden: bot can't send messages to bots"):
+	case contains("Forbidden: bot can't send messages to bots"):
 		return ErrBotCantSendToBots{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad request: Message not modified"):
+	case contains("Bad request: Message not modified"):
 		return ErrMessageNotModified{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad request: Group migrated to supergroup"):
+	case contains("Bad request: Group migrated to supergroup"):
 		return ErrGroupMigratedToSupergroup{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad request: Invalid file id"):
+	case contains("Bad request: Invalid file id"):
 		return ErrInvalidFileID{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Conflict: Terminated by other long poll"):
+	case contains("Conflict: Terminated by other long poll"):
 		return ErrConflictedLongPoll{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook firs"):
+	case contains("Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook firs"):
 		return ErrConflictedWebHook{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad request: Wrong parameter action in request"):
+	case contains("Bad request: Wrong parameter action in request"):
 		return ErrWrongParameterAction{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad Request: message text is empty"):
+	case contains("Bad Request: message text is empty"):
 		return ErrMessageEmpty{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad Request: message is too long"):
+	case contains("Bad Request: message is too long"):
 		return ErrMessageTooLong{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Bad Request: message can't be edited"):
+	case contains("Bad Request: message can't be edited"):
 		return ErrMessageCantBeEdited{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "Too many requests"):
+	case contains("Too many requests"):
 		return ErrTooManyRequests{
 			baseError: baseError{
 				Message: errStr,
 			},
 		}
-	case strings.Contains(errStr, "failed to parse json"):
+	case contains("failed to parse json"):
 		return ErrJSONParseFailed{
 			baseError: baseError{
 				Message: errStr,
@@ -128,7 +135,7 @@ func strToErr(errStr string) error {
 	// TODO: handle more errors here
 
 	// context timeout
-	if strings.Contains(errStr, "context deadline exceeded") {
+	if contains("context deadline exceeded") {
 		return ErrContextTimeout{
 			baseError: baseError{
 				Message: errStr,
@@ -3397,11 +3404,13 @@ func NewInputRichBlockBlockQuotation(blocks []InputRichBlock, credit *RichText) 
 	return block
 }
 
+// NewInputRichBlockExpandableBlockQuotation returns a new InputRichBlock for <blockquote expandable>.
+//
 // https://core.telegram.org/bots/api#inputrichblockexpandableblockquotation
-func NewInputRichBlockExpandableBlockQuotation(text RichText, credit *RichText) InputRichBlock {
+func NewInputRichBlockExpandableBlockQuotation(blocks []InputRichBlock, credit *RichText) InputRichBlock {
 	block := InputRichBlock{
-		Type: "expandable_blockquote",
-		Text: text,
+		Type:   "expandable_blockquote",
+		Blocks: blocks,
 	}
 	if credit != nil {
 		block.Credit = *credit

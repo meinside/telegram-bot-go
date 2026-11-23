@@ -109,13 +109,13 @@ func TestMethods(t *testing.T) {
 		}
 
 		// show warnings on missing permissions
-		if me.Result.SupportsInlineQueries != nil && !*me.Result.SupportsInlineQueries {
+		if !me.Result.SupportsInlineQueries {
 			slog.Warn("bot does not support inline queries")
 		}
-		if me.Result.HasTopicsEnabled != nil && !*me.Result.HasTopicsEnabled {
+		if !me.Result.HasTopicsEnabled {
 			slog.Warn("bot does not have topics enabled")
 		}
-		if me.Result.AllowsUsersToCreateTopics != nil && !*me.Result.AllowsUsersToCreateTopics {
+		if !me.Result.AllowsUsersToCreateTopics {
 			slog.Warn("bot does not allow users to create topics")
 		}
 

@@ -141,7 +141,7 @@ func updateHandler(b *bot.Bot, update bot.Update, err error) {
 }
 
 // generate bot's name
-func botName(bot *bot.User) string {
+func botName(bot *bot.BotFullInfo) string {
 	if bot != nil {
 		if bot.Username != nil {
 			return fmt.Sprintf("@%s (%s)", *bot.Username, bot.FirstName)
