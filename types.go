@@ -325,24 +325,38 @@ const (
 //
 // https://core.telegram.org/bots/api#user
 type User struct {
-	ID                         int64   `json:"id"`
-	IsBot                      bool    `json:"is_bot"`
-	FirstName                  string  `json:"first_name"`
-	LastName                   *string `json:"last_name,omitempty"`
-	Username                   *string `json:"username,omitempty"`
-	LanguageCode               *string `json:"language_code,omitempty"` // https://en.wikipedia.org/wiki/IETF_language_tag
-	IsPremium                  *bool   `json:"is_premium,omitempty"`
-	AddedToAttachmentMenu      *bool   `json:"added_to_attachment_menu,omitempty"`
-	CanJoinGroups              *bool   `json:"can_join_groups,omitempty"`               // returned only in GetMe()
-	CanReadAllGroupMessages    *bool   `json:"can_read_all_group_messages,omitempty"`   // returned only in GetMe()
-	SupportsGuestQueries       *bool   `json:"supports_guest_queries,omitempty"`        // returned only in GetMe()
-	SupportsInlineQueries      *bool   `json:"supports_inline_queries,omitempty"`       // returned only in GetMe()
-	CanConnectToBusiness       *bool   `json:"can_connect_to_business,omitempty"`       // returned only in GetMe()
-	HasMainWebApp              *bool   `json:"has_main_web_app,omitempty"`              // returned only in GetMe()
-	HasTopicsEnabled           *bool   `json:"has_topics_enabled,omitempty"`            // returned only in GetMe()
-	AllowsUsersToCreateTopics  *bool   `json:"allows_users_to_create_topics,omitempty"` // returned only in GetMe()
-	CanManageBots              *bool   `json:"can_manage_bots,omitempty"`               // returned only in GetMe()
-	SupportsJoinRequestQueries *bool   `json:"supports_join_request_queries,omitempty"` // returned only in GetMe()
+	ID                    int64   `json:"id"`
+	IsBot                 bool    `json:"is_bot"`
+	FirstName             string  `json:"first_name"`
+	LastName              *string `json:"last_name,omitempty"`
+	Username              *string `json:"username,omitempty"`
+	LanguageCode          *string `json:"language_code,omitempty"` // https://en.wikipedia.org/wiki/IETF_language_tag
+	IsPremium             *bool   `json:"is_premium,omitempty"`
+	AddedToAttachmentMenu *bool   `json:"added_to_attachment_menu,omitempty"`
+}
+
+// BotFullInfo is a struct for a full info of the bot itself, returned by GetMe()
+//
+// https://core.telegram.org/bots/api#botfullinfo
+type BotFullInfo struct {
+	ID                         int64    `json:"id"`
+	IsBot                      bool     `json:"is_bot"` // always true
+	FirstName                  string   `json:"first_name"`
+	Username                   *string  `json:"username,omitempty"`
+	ActiveUsernames            []string `json:"active_usernames,omitempty"`
+	CanJoinGroups              bool     `json:"can_join_groups"`
+	CanReadAllGroupMessages    bool     `json:"can_read_all_group_messages"`
+	SupportsGuestQueries       bool     `json:"supports_guest_queries"`
+	SupportsInlineQueries      bool     `json:"supports_inline_queries"`
+	InlineQueryPlaceholder     *string  `json:"inline_query_placeholder,omitempty"` // omitted if the default placeholder is used
+	NeedsInlineQueryLocation   bool     `json:"needs_inline_query_location"`
+	CanConnectToBusiness       bool     `json:"can_connect_to_business"`
+	HasMainWebApp              bool     `json:"has_main_web_app"`
+	HasTopicsEnabled           bool     `json:"has_topics_enabled"`
+	AllowsUsersToCreateTopics  bool     `json:"allows_users_to_create_topics"`
+	HasTopicSidebar            bool     `json:"has_topic_sidebar"`
+	CanManageBots              bool     `json:"can_manage_bots"`
+	SupportsJoinRequestQueries bool     `json:"supports_join_request_queries"`
 }
 
 // Chat is a struct of a chat
@@ -1514,6 +1528,7 @@ type WriteAccessAllowed struct {
 	FromRequest        *bool   `json:"from_request,omitempty"`
 	WebAppName         *string `json:"web_app_name,omitempty"`
 	FromAttachmentMenu *bool   `json:"from_attachment_menu,omitempty"`
+	Inviter            *User   `json:"inviter,omitempty"` // the owner of the bot who invited the user via https://t.me/botinvite/<bot_username>
 }
 
 // VideoChatStarted is a struct for service message: video chat started.
@@ -1927,11 +1942,23 @@ type CallbackQuery struct {
 	ID              string                    `json:"id"`
 	From            User                      `json:"from"`
 	Message         *MaybeInaccessibleMessage `json:"message,omitempty"`
-	InlineMessageID *string                   `json:"inline_message_id,omitempty"`
+	InlineMessageID *string                   `json:"inline_message_id,omitempty"` // also used instead of `message` for messages sent by the bot, depending on CallbackQueryMode
 	ChatInstance    string                    `json:"chat_instance"`
 	Data            *string                   `json:"data,omitempty"`
 	GameShortName   *string                   `json:"game_short_name,omitempty"`
 }
+
+// CallbackQueryMode is a mode in which the bot receives callback queries from buttons in messages sent by the bot
+//
+// https://core.telegram.org/bots/api#setmysettings
+type CallbackQueryMode string
+
+// CallbackQueryMode strings
+const (
+	CallbackQueryModeDefault CallbackQueryMode = "default" // `message` is always used (InaccessibleMessage if inaccessible)
+	CallbackQueryModeAuto    CallbackQueryMode = "auto"    // `inline_message_id` is used instead of `message` if the message is inaccessible
+	CallbackQueryModeInline  CallbackQueryMode = "inline"  // `inline_message_id` is always used instead of `message`
+)
 
 // WidgetChatType is a type of the chat to which an inline message with a widget was sent
 //
@@ -4683,7 +4710,7 @@ type RichBlockListItem struct {
 type RichBlock struct {
 	Type string `json:"type"`
 
-	// text-bearing blocks: paragraph, heading, pre, footer, expandable_blockquote, pullquote, thinking
+	// text-bearing blocks: paragraph, heading, pre, footer, pullquote, thinking
 	Text RichText `json:"text,omitzero"`
 
 	// heading
@@ -4701,7 +4728,7 @@ type RichBlock struct {
 	// list
 	Items []RichBlockListItem `json:"items,omitempty"`
 
-	// blockquote, collage, slideshow, details
+	// blockquote, expandable_blockquote, collage, slideshow, details
 	Blocks []RichBlock `json:"blocks,omitempty"`
 
 	// blockquote, expandable_blockquote, pullquote
@@ -4783,7 +4810,7 @@ type InputRichBlockListItem struct {
 type InputRichBlock struct {
 	Type string `json:"type"`
 
-	// text-bearing blocks: paragraph, heading, pre, footer, expandable_blockquote, pullquote, thinking
+	// text-bearing blocks: paragraph, heading, pre, footer, pullquote, thinking
 	Text RichText `json:"text,omitzero"`
 
 	// heading
@@ -4801,7 +4828,7 @@ type InputRichBlock struct {
 	// list
 	Items []InputRichBlockListItem `json:"items,omitempty"`
 
-	// blockquote, collage, slideshow, details
+	// blockquote, expandable_blockquote, collage, slideshow, details
 	Blocks []InputRichBlock `json:"blocks,omitempty"`
 
 	// blockquote, expandable_blockquote, pullquote
